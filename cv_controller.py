@@ -42,7 +42,7 @@ class VisionController:
             raise ImportError("opencv-python and mediapipe are required") from _IMPORT_ERROR
 
         self.config = config or VisionConfig()
-        self.cap = cv2.VideoCapture(self.config.cam_index)
+        self.cap = cv2.VideoCapture(self.config.cam_index, cv2.CAP_AVFOUNDATION)
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.config.frame_width)
         self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.config.frame_height)
 
